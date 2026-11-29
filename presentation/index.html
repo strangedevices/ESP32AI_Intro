@@ -286,7 +286,7 @@ body.presenter #pv{display:grid;position:fixed;inset:0;grid-template-columns:1.5
   <div class="cols">
     <ul class="done">
       <li><strong>Data cable, straight into the laptop.</strong> Not a hub, not a dock, not a charge-only cable.</li>
-      <li><strong>microSD card in the slot.</strong> FAT32. Later stages record to it.</li>
+      <li><strong>microSD card in the slot.</strong> FAT32, not exFAT: cards over 32 GB usually need reformatting. Later stages record to it.</li>
       <li><strong>Phone hotspot on.</strong> 2.4 GHz, WPA2, a simple password. Laptop joined to it too.</li>
       <li><strong>Power bank handy</strong> for when the device is off the laptop. The SE has no battery.</li>
     </ul>
@@ -313,7 +313,7 @@ bash tools/envcheck.sh</pre>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
       <div class="card accent"><h3>You want to see</h3><p class="small">OK for Git, VS Code, Claude Code, PlatformIO and the ESP32 toolchain, then "All required tools present".</p></div>
-      <div class="card warn"><h3>Something MISSING?</h3><p class="small">Hand up now. The toolchain is a 1.3 GB download, so we have it on USB sticks rather than the hotspot.</p></div>
+      <div class="card warn"><h3>Something MISSING?</h3><p class="small">Hand up now. The toolchain is a 1.3 GB download (about 6 GB once unpacked), so we have it on USB sticks rather than the hotspot.</p></div>
       <p class="small muted">Keep the repo out of OneDrive, iCloud or Dropbox folders: they make builds slow and flaky. Use <code>C:\dev</code> or <code>~/dev</code>.</p>
     </div>
   </div>
@@ -328,6 +328,7 @@ bash tools/envcheck.sh</pre>
       <pre class="cmd">pio run -t upload</pre>
       <pre class="cmd">pio device monitor</pre>
       <p class="small muted">Leave the monitor with <code>Ctrl+C</code> before you flash again. An open monitor holds the port.</p>
+      <p class="small muted">No serial port? Hold reset about 3 seconds until the green LED lights (download mode), then upload again.</p>
     </div>
     <div class="card accent">
       <h3>Done when</h3>
